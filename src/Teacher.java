@@ -1,24 +1,28 @@
-public class Teacher {
-    public int ID;
-    public String name;
+public class Teacher extends Person {
+
     public String email;
     public String Teaching_disciplines;
 
+    public Teacher(int ID, String name, String email, String Teaching_disciplines) {
+        super(ID, name);
+        this.email = email;
+        this.Teaching_disciplines = Teaching_disciplines;
+        System.out.println(getValues());
+    }
 
-public Teacher(int ID,String name,String email, String Teaching_disciplines){
-    setValues(ID, name, email, Teaching_disciplines);
-    System.out.println(getValues());
+    public String getValues() {
+        return "ID:" + ID + " Name:" + name + " Email:" + email +
+                " Teaching_disciplines:" + Teaching_disciplines;
+    }
 
-}
-public void setValues(int ID,String name,String email, String Teaching_disciplines){
-    this.name=name;
-    this.ID=ID;
-    this.email=email;
-    this.Teaching_disciplines=Teaching_disciplines;
-}
-public String getValues(){
-    String infoTeacher = "ID:" + ID + "  Name:" + name + "  Email:" + email + "  Teaching_disciplines:" + Teaching_disciplines;
-    return infoTeacher;
-}
+    @Override
+    public String getRole() {
+        return "Teacher";
+    }
 
+    @Override
+    public String toString() {
+        return getRole() + " -> ID:" + ID + ", Name:" + name +
+                ", Subject:" + Teaching_disciplines;
+    }
 }
