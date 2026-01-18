@@ -1,28 +1,44 @@
 public class Teacher extends Person {
+    private String Teaching_disciplines;
 
-    public String email;
-    public String Teaching_disciplines;
+    public Teacher(int ID, String name, String email, String password,String Teaching_disciplines) {
 
-    public Teacher(int ID, String name, String email, String Teaching_disciplines) {
-        super(ID, name);
-        this.email = email;
+        super(ID, name, email, password);
+
         this.Teaching_disciplines = Teaching_disciplines;
-        System.out.println(getValues());
     }
 
-    public String getValues() {
-        return "ID:" + ID + " Name:" + name + " Email:" + email +
-                " Teaching_disciplines:" + Teaching_disciplines;
+    public void setTeaching_disciplines(String teaching_disciplines) {
+        Teaching_disciplines = teaching_disciplines;
     }
 
-    @Override
-    public String getRole() {
-        return "Teacher";
+    public String getValues(){
+        String infoTeacher = "ID:" + ID + "  Name:" + name + "  Email:" + email + "  Password:" + password + "  Teaching_disciplines:" + Teaching_disciplines;
+        return infoTeacher;
+    }
+
+    public String getTeaching_disciplines() {
+        return Teaching_disciplines;
     }
 
     @Override
     public String toString() {
-        return getRole() + " -> ID:" + ID + ", Name:" + name +
-                ", Subject:" + Teaching_disciplines;
+        return getValues();
     }
+    @Override
+    public boolean equals(Object obj) {
+        if (obj instanceof Teacher) {
+            Teacher other = (Teacher) obj;
+            if (this.ID == other.ID) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public int hashCode() {
+        return ID;
+    }
+
 }

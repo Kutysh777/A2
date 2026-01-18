@@ -1,26 +1,52 @@
 public class Student extends Person {
+    private float GPA;
+    private String Major;
 
-    public float GPA;
-    public String Major;
+    public Student(int ID, String name, String email, String password,float GPA, String Major) {
+        super(ID, name, email, password);
 
-    public Student(int ID, String name, float GPA, String Major) {
-        super(ID, name);
         this.GPA = GPA;
         this.Major = Major;
-        System.out.println(getValues());
+    }
+//    public void setValues(int ID, String name, String email, String password,float GPA,String Major){
+//        this.GPA=GPA;
+//        this.Major=Major;
+//    }
+    public String getValues(){
+        String infoStudent = "ID:" +  ID + "  Name:" +  name + "  Email:" + email + "  Password:" + password + "  GPA:" + GPA + "  Major:" + Major;
+        return infoStudent;
+    }
+    public String getMajor() {
+        return Major;
+    }
+    public float getGPA() {
+        return GPA;
     }
 
-    public String getValues() {
-        return "ID:" + ID + " Name:" + name + " GPA:" + GPA + " Major:" + Major;
+    public void setGPA(float GPA) {
+        this.GPA = GPA;
     }
 
-    @Override
-    public String getRole() {
-        return "Student";
+    public void setMajor(String major) {
+        Major = major;
     }
 
     @Override
     public String toString() {
-        return getRole() + " -> ID:" + ID + ", Name:" + name + ", GPA:" + GPA + ", Major:" + Major;
+        return getValues();
+    }
+    @Override
+    public boolean equals(Object obj) {
+        if (obj instanceof Student) {
+            Student other = (Student) obj;
+            if (this.ID == other.ID) {
+                return true;
+            }
+        }
+        return false;
+    }
+    @Override
+    public int hashCode() {
+        return ID;
     }
 }
